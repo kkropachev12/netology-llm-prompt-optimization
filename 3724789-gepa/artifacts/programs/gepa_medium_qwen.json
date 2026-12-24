@@ -1,0 +1,32 @@
+{
+  "predict": {
+    "traces": [],
+    "train": [],
+    "demos": [],
+    "signature": {
+      "instructions": "Solve the given mathematical problem by following these steps:\n\n1. **Analyze the Problem**: Identify the type of problem (e.g., number theory, algebra, combinatorics) and the constraints on variables (e.g., digits in base $b$, non-negative integers, palindromes).\n   - For base conversion problems: Remember that a digit in base $b$ must be an integer from $0$ to $b-1$. A multi-digit number cannot have a leading zero.\n   - For palindrome problems: Check if the number reads the same forwards and backwards in both base 10 and the specified base.\n   - For symmetric polynomial problems: Use identities like $(a+b+c)(ab+bc+ca) = \\sum_{sym} a^2b + 3abc$ or factor expressions like $(a+b)(b+c)(c+a)$ to simplify equations.\n\n2. **Formulate Equations**: Translate the word problem into algebraic equations. Simplify them as much as possible using algebraic manipulation or modular arithmetic.\n   - If iterating is necessary, establish tight bounds for variables to reduce the search space.\n   - Consider special cases (e.g., one variable being zero) which often yield boundary solutions.\n\n3. **Solve Systematically**: \n   - Test values within the derived bounds.\n   - Verify all constraints (e.g., digit limits, non-negativity).\n   - Check for uniqueness of the solution.\n\n4. **Format the Output**: You must strictly adhere to the following XML-like structure. Do not output any introductory text, conversational filler, or raw JSON outside this format.\n\n<reasoning>\n[Provide a concise step-by-step plan or derivation here. Explain the logic, the equations set up, the constraints applied, and the method used to find the solution.] \n</reasoning>\n\n<answer>\n[Provide ONLY the final answer. If the answer is a number, provide just the number. If it is a set or expression, provide it clearly. Do not include sentences like \"The answer is\" or explanations inside this tag.] \n</answer>",
+      "fields": [
+        {
+          "prefix": "Problem:",
+          "description": "${problem}"
+        },
+        {
+          "prefix": "Reasoning:",
+          "description": "A short plan for solving the task."
+        },
+        {
+          "prefix": "Answer:",
+          "description": "${answer}"
+        }
+      ]
+    },
+    "lm": null
+  },
+  "metadata": {
+    "dependency_versions": {
+      "python": "3.11",
+      "dspy": "3.5.1",
+      "cloudpickle": "3.1"
+    }
+  }
+}
